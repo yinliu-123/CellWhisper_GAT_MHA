@@ -4,7 +4,14 @@ Predict PRISM dose–response AUC for a drug and a cancer cell line using the pr
 
 ## 1. Set up the app
 
-Use **64-bit CPython 3.12**. Clone this repository or download its source ZIP, then open a terminal in the `CellWhisper_GAT_MHA` directory.
+Use **64-bit CPython 3.12** and Git. Open a terminal and clone the repository.
+
+```text
+git clone https://github.com/yinliu-123/CellWhisper_GAT_MHA.git
+cd CellWhisper_GAT_MHA
+```
+
+If you downloaded the source ZIP, extract it and open a terminal in the extracted directory.
 
 **Windows (PowerShell)**
 
