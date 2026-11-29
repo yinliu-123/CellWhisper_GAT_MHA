@@ -2,40 +2,45 @@
 
 Predict PRISM dose–response AUC for a drug and a cancer cell line using the pretrained CellWhisperer GAT–MHA checkpoint (epoch 26). The app runs on your computer and opens in your browser. Once dependencies and assets are installed, you can run predictions offline.
 
-## 1. Set up the app
+## 1. Set up on Ubuntu
 
-Use **64-bit CPython 3.12** and Git. Open a terminal and clone the repository.
-
-```text
-git clone https://github.com/yinliu-123/CellWhisper_GAT_MHA.git
-cd CellWhisper_GAT_MHA
-```
-
-If you downloaded the source ZIP, extract it and open a terminal in the extracted directory.
-
-**Windows (PowerShell)**
-
-```powershell
-py -3.12 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-```
-
-**macOS or Linux**
+These commands use **Ubuntu 24.04 LTS** (native or WSL) and **64-bit CPython 3.12**. Run them in the Ubuntu terminal.
 
 ```bash
+sudo apt update
+sudo apt install -y git unzip python3.12 python3.12-venv
+python3.12 --version
+```
+
+The version should read `Python 3.12.x`. If your existing environment uses another Python version, create a fresh environment with the explicit `python3.12` command below.
+
+```bash
+git clone https://github.com/yinliu-123/CellWhisper_GAT_MHA.git
+cd CellWhisper_GAT_MHA
 python3.12 -m venv .venv
-.venv/bin/python -m pip install -r requirements.txt
+source .venv/bin/activate
+python --version
+python -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.13.0
+python -m pip install -r requirements.txt
+python -m pip check
 ```
 
-Get `CellWhisper-assets.zip` from the project maintainer and extract it into the repository root. The full ZIP is about 218 MB. After extraction, check that `assets/response.pt`, `assets/demo.csv`, and `assets/geneformer/config.json` are present. The Geneformer files are required for uploaded raw counts. The built-in demo and catalog predictions use the precomputed embeddings in the bundle.
+If `.venv` already exists with the wrong Python version, choose a new directory such as `.venv312` in both the `venv` and `source` commands. On later visits, activate the same environment before running the app or CLI. The PyTorch command above installs the CPU build.
 
-From the repository root, launch with the virtual environment's Python.
+Get `CellWhisper-assets.zip` from the project maintainer and copy it to the repository root. The full ZIP is about 218 MB. Extract it and run the eight-pair check from the same terminal.
 
-```powershell
-.\.venv\Scripts\python.exe launch.py
+```bash
+unzip CellWhisper-assets.zip
+python cli.py demo --output demo.csv
 ```
 
-On macOS or Linux, run `.venv/bin/python launch.py`. Open [localhost:8501](http://127.0.0.1:8501). If port 8501 is in use, append `--server.port 8502` and open the URL printed in the terminal. CPU is the default. The app offers CUDA when the installed PyTorch build detects a compatible GPU. Press Ctrl+C in the terminal to stop the app.
+The ZIP should create `assets/response.pt` and `assets/demo.csv`. The demo command writes eight predictions to `demo.csv` and checks them against the archived predictions. The Geneformer files in the bundle are used when you upload raw counts.
+
+```bash
+python launch.py
+```
+
+Open [localhost:8501](http://127.0.0.1:8501). If port 8501 is in use, append `--server.port 8502` and open the URL printed in the terminal. Press Ctrl+C in the terminal to stop the app.
 
 ## 2. Run the demo
 
