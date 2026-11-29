@@ -53,6 +53,8 @@ The demo checks numerical agreement with the archived predictions. Lower AUC mea
 
 ## 3. Predict with catalog inputs
 
+The repository includes the [curated SMILES catalog](data/curated_drug_smiles.csv) for all 1,499 drugs available in the app. It contains `drug_id` (the PRISM Broad compound ID), `name`, and `smiles` (the curated canonical structure used to build the model's drug graph). Different compound IDs can share a structure. Copy `drug_id` into your prediction pair list to use the bundled drug graph.
+
 1. Open **Predict** and download **Available drugs**, **Available cell lines**, and **Example pair list**.
 2. Edit the example pair list using the IDs in the catalog CSVs. Keep the two headers and save as CSV. A two-row example is below.
 
