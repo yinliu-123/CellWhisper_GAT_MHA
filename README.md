@@ -27,7 +27,7 @@ python -m pip check
 
 If `.venv` already exists with the wrong Python version, choose a new directory such as `.venv312` in both the `venv` and `source` commands. On later visits, activate the same environment before running the app or CLI. The PyTorch command above installs the CPU build.
 
-Get `CellWhisper-assets.zip` from the project maintainer and copy it to the repository root. The full ZIP is about 218 MB. Extract it and run the eight-pair check from the same terminal.
+Download the pretrained asset ZIP (about 218 MB) while signed in to GitHub with access to this repository. Save it as `CellWhisper-assets.zip` in the repository root, then extract it and run the eight-pair check from the same terminal. [Download CellWhisper-assets.zip](https://github.com/yinliu-123/CellWhisper_GAT_MHA/releases/download/v0.1.0/CellWhisper-assets.zip)
 
 ```bash
 unzip CellWhisper-assets.zip
