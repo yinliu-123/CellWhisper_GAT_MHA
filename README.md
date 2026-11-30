@@ -6,7 +6,7 @@ Predict PRISM dose–response AUC for a drug and a cancer cell line using the pr
 The model use a drug’s molecular graph and a cancer cell line’s gene expression profile to predict the PRISM drug response area under the curve (AUC) for that drug–cell line pair.<br>
 The model has two branches. One encodes the gene expression profile with pretrained model CellWhisper, and the other uses a graph attention network (GAT) to encode the drug’s molecular graph. The two branch was combined by multi-head attention (MHA).<br>
 
-For model metrics, see the [main project repo](https://github.com/yinliu-123/data785-prism-drug-response) for detailed data sources, preprocessing methods, model architectures, technical specifications, and performance metrics.
+See the [main project repo](https://github.com/yinliu-123/data785-prism-drug-response) for detailed data sources, preprocessing methods, model architectures, technical specifications, and performance metrics.
 
 ## 1. Set up on Ubuntu
 
